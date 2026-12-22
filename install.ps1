@@ -1,4 +1,4 @@
-﻿# Installe ou met à jour Veritas pour l'utilisateur courant (aucun droit admin nécessaire pour installer).
+# Installe ou met à jour Veritas pour l'utilisateur courant (aucun droit admin nécessaire pour installer).
 #
 #   irm https://raw.githubusercontent.com/Mehdiiiii-hub/veritas/main/install.ps1 | iex
 #

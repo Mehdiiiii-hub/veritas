@@ -1,0 +1,71 @@
+name: Build & test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      panel_url:
+        description: "URL du panel compilée dans Veritas.exe"
+        required: false
+
+jobs:
+  panel:
+    name: Panel tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install
+        run: pip install -r panel/requirements.txt pytest httpx pefile setuptools
+      - name: API tests
+        run: python -m pytest -q panel/tests
+      - name: PE parser vs pefile
+        run: |
+          FILES=$(python -c "import setuptools, pathlib; print(' '.join(str(p) for p in pathlib.Path(setuptools.__file__).parent.glob('*.exe')))")
+          python panel/tests/pe_oracle.py $FILES > oracle.json
+          node panel/tests/pe.test.js oracle.json
+
+  scanner:
+    name: Build Veritas.exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scanner tests
+        shell: pwsh
+        run: |
+          pip install pefile
+          $files = Get-ChildItem "$env:WINDIR\System32" -Filter *.exe | Select-Object -First 40 | ForEach-Object FullName
+          python panel/tests/pe_oracle.py @files > oracle.json
+          $env:VERITAS_PE_ORACLE = (Resolve-Path oracle.json).Path
+          dotnet run --project scanner/tests -c Release
+
+      - name: Scanner <-> panel protocol
+        shell: pwsh
+        run: |
+          pip install -r panel/requirements.txt
+          python panel/tests/scanner_integration.py "dotnet run --project scanner/tests -c Release --no-build"
+
+      - name: Publish
+        shell: pwsh
+        run: |
+          $url = "${{ github.event.inputs.panel_url }}"
+          if (-not $url) { $url = "${{ vars.VERITAS_PANEL_URL }}" }
+          if (-not $url) { $url = "http://127.0.0.1:8000" }
+          Write-Host "Panel URL: $url"
+          dotnet publish scanner/Veritas.Scanner.csproj -c Release -o out "-p:PanelUrl=$url"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Veritas
+          path: out/Veritas.exe

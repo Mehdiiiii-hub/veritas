@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AssemblyName>Veritas</AssemblyName>
+    <RootNamespace>Veritas.Scanner</RootNamespace>
+    <Version>2.9.0</Version>
+    <Product>Veritas</Product>
+    <Description>Anti-cheat PC check</Description>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+
+    <!-- One self-contained Veritas.exe: nothing to install on the PC being checked. -->
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+
+    <!-- Smaller exe = faster download for the player: drop the unused parts of .NET (JSON is source-generated). -->
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <EventSourceSupport>false</EventSourceSupport>
+    <DebuggerSupport>false</DebuggerSupport>
+    <HttpActivityPropagationSupport>false</HttpActivityPropagationSupport>
+    <MetadataUpdaterSupport>false</MetadataUpdaterSupport>
+
+    <!-- Baked into the exe:  dotnet publish -c Release -p:PanelUrl=https://panel.example.com -->
+    <PanelUrl Condition="'$(PanelUrl)' == ''">http://127.0.0.1:8000</PanelUrl>
+    <RulesUrl Condition="'$(RulesUrl)' == ''">https://raw.githubusercontent.com/Mehdiiiii-hub/veritas/main/rules/rules.json</RulesUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>PanelUrl</_Parameter1>
+      <_Parameter2>$(PanelUrl)</_Parameter2>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyMetadataAttribute">
+      <_Parameter1>RulesUrl</_Parameter1>
+      <_Parameter2>$(RulesUrl)</_Parameter2>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The test project lives under scanner/tests and builds on its own. -->
+    <Compile Remove="tests\**" />
+    <None Remove="tests\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Built-in detection rules, updated at runtime by `veritas update`. -->
+    <EmbeddedResource Include="..\rules\rules.json" LogicalName="rules.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Diagnostics.EventLog" Version="8.0.1" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,19 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+PackageIdentifier: MehdiGuellaf.Veritas
+PackageVersion: 2.0.0
+PackageLocale: fr-FR
+Publisher: Mehdi Guellaf
+PublisherUrl: https://github.com/Mehdiiiii-hub
+PackageName: Veritas
+PackageUrl: https://github.com/Mehdiiiii-hub/veritas
+License: MIT
+LicenseUrl: https://github.com/Mehdiiiii-hub/veritas/blob/main/LICENSE
+ShortDescription: Anti-cheat PC check pour serveurs FiveM (scan local et check staff).
+Description: Veritas cherche sur un PC les traces de logiciels de triche (signatures DPS, PcaSvc, SHA-1, DLL injectées dans FiveM, journaux effacés, programmes supprimés) et produit un rapport.
+Tags:
+  - anti-cheat
+  - fivem
+  - forensics
+  - security
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+*.db
+.venv/
+venv/
+node_modules/
+oracle.json
+
+bin/
+obj/
+dist/
+out/
+
+# clés et secrets
+*.key
+.env
+.env.*
+
+# vrais rapports de joueurs (exports du scanner et du panel)
+[Vv]eritas-*.html
+[Vv]eritas-*.json
+reports/

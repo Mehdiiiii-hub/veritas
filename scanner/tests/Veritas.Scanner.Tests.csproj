@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Tests of the scanner platform-independent logic. Run with: dotnet run, from scanner/tests -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <RootNamespace>Veritas.Scanner.Tests</RootNamespace>
+    <StartupObject>Veritas.Scanner.Tests.TestRunner</StartupObject>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+    <IsPackable>false</IsPackable>
+    <!-- Same as the trimmed exe: every JSON type must be in VeritasJsonContext. -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="..\src\**\*.cs" Link="src\%(RecursiveDir)%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\rules\rules.json" LogicalName="rules.json" />
+    <PackageReference Include="System.Diagnostics.EventLog" Version="8.0.1" />
+  </ItemGroup>
+
+</Project>

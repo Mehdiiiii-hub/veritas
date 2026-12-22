@@ -1,0 +1,310 @@
+{
+  "version": "2026.12.09.1",
+  "comment": "Base de règles de Veritas. Embarquée dans Veritas.exe et mise à jour par `veritas update` depuis GitHub. Ajoute tes signatures ici (format identique au String Builder du panel).",
+  "signatures": [],
+  "memory": [],
+  "keywords": {
+    "high": [
+      "eulen",
+      "redengine",
+      "skript.gg",
+      "hammafia",
+      "kdmapper",
+      "susano",
+      "gosth",
+      "tzproject",
+      "tz project",
+      "wexize",
+      "vionex",
+      "tempest",
+      "tempet"
+    ],
+    "medium": [
+      "injector",
+      "executor",
+      "spoofer",
+      "hwid",
+      "aimbot",
+      "triggerbot",
+      "wallhack",
+      "modmenu",
+      "mod menu",
+      "mod_menu",
+      "cheat",
+      "bypass",
+      "xenos",
+      "macho",
+      "loader.exe"
+    ]
+  },
+  "trace_cleaners": [
+    "ccleaner",
+    "bleachbit",
+    "privazer",
+    "processhacker",
+    "systeminformer"
+  ],
+  "known_apps": {
+    "capcut.exe": [
+      "\\capcut\\"
+    ],
+    "discord.exe": [
+      "\\discord\\"
+    ],
+    "steam.exe": [
+      "\\steam\\"
+    ],
+    "steamwebhelper.exe": [
+      "\\steam\\"
+    ],
+    "chrome.exe": [
+      "\\google\\chrome\\"
+    ],
+    "msedge.exe": [
+      "\\microsoft\\edge"
+    ],
+    "firefox.exe": [
+      "\\mozilla firefox\\"
+    ],
+    "opera.exe": [
+      "\\opera"
+    ],
+    "spotify.exe": [
+      "\\spotify\\",
+      "\\windowsapps\\"
+    ],
+    "obs64.exe": [
+      "\\obs-studio\\"
+    ],
+    "medal.exe": [
+      "\\medal\\"
+    ],
+    "fivem.exe": [
+      "\\fivem\\"
+    ],
+    "nvcontainer.exe": [
+      "\\nvidia"
+    ],
+    "epicgameslauncher.exe": [
+      "\\epic games\\"
+    ],
+    "ts3client_win64.exe": [
+      "\\teamspeak"
+    ],
+    "explorer.exe": [
+      "\\windows\\"
+    ],
+    "svchost.exe": [
+      "\\windows\\"
+    ],
+    "notepad.exe": [
+      "\\windows\\",
+      "\\windowsapps\\"
+    ],
+    "taskmgr.exe": [
+      "\\windows\\"
+    ],
+    "csrss.exe": [
+      "\\windows\\"
+    ],
+    "lsass.exe": [
+      "\\windows\\"
+    ],
+    "winlogon.exe": [
+      "\\windows\\"
+    ],
+    "runtimebroker.exe": [
+      "\\windows\\"
+    ],
+    "audiodg.exe": [
+      "\\windows\\"
+    ],
+    "wisememoryoptimizer.exe": [
+      "\\wise\\"
+    ],
+    "wisecare365.exe": [
+      "\\wise\\"
+    ],
+    "processlasso.exe": [
+      "\\process lasso\\"
+    ],
+    "msiafterburner.exe": [
+      "\\msi afterburner\\"
+    ],
+    "lghub.exe": [
+      "\\lghub\\"
+    ],
+    "rtss.exe": [
+      "\\rivatuner"
+    ]
+  },
+  "vulnerable_drivers": {
+    "high": [
+      "iqvw64e.sys",
+      "gdrv.sys",
+      "rtcore64.sys",
+      "dbutil_2_3.sys",
+      "asio.sys",
+      "asio2.sys",
+      "asio3.sys",
+      "capcom.sys",
+      "mhyprot.sys",
+      "mhyprot2.sys",
+      "winio64.sys",
+      "ene.sys",
+      "physmem.sys",
+      "kprocesshacker.sys",
+      "gdrv2.sys",
+      "echo_driver.sys",
+      "kdmapper.sys",
+      "intel_iqvw.sys"
+    ],
+    "medium": [
+      "winring0x64.sys",
+      "winring0.sys",
+      "procexp152.sys",
+      "cpuz141.sys",
+      "inpoutx64.sys"
+    ]
+  },
+  "dma_devices": [
+    {
+      "id": "PCI\\VEN_10EE",
+      "label": "FPGA Xilinx (base des cartes DMA type Screamer / PCILeech)"
+    },
+    {
+      "id": "PCI\\VEN_1172",
+      "label": "FPGA Altera / Intel (carte DMA possible)"
+    },
+    {
+      "id": "USB\\VID_0403&PID_601F",
+      "label": "FTDI FT601 USB3 (interface des cartes DMA PCILeech)"
+    }
+  ],
+  "domains": {
+    "high": [
+      "eulen.gg",
+      "susano.dev",
+      "skript.gg"
+    ],
+    "medium": [
+      "keyauth.win",
+      "keyauth.cc",
+      "unknowncheats.me"
+    ]
+  },
+  "loader_markers": [
+    "keyauth"
+  ],
+  "ram_disk_software": [
+    "imdisk",
+    "osfmount",
+    "arsenal image mounter",
+    "softperfect ram disk",
+    "primo ramdisk",
+    "radeon ramdisk"
+  ],
+  "modified_os_markers": [
+    "atlasos",
+    "atlas os",
+    "revios",
+    "revi os",
+    "ghost spectre",
+    "ghostspectre",
+    "tiny11",
+    "tiny10",
+    "superlite",
+    "xlite",
+    "windowsxlite",
+    "kernelos",
+    "x-lite",
+    "x lite"
+  ],
+  "anticheat_drivers": [
+    "vgk.sys",
+    "easyanticheat",
+    "bedaisy.sys",
+    "faceit",
+    "esea",
+    "adhesive",
+    "vanguard",
+    "randgrid.sys",
+    "atvi-randgrid",
+    "eaanticheat",
+    "bedaisy",
+    "easyanticheat_eos.sys"
+  ],
+  "os_builder_tools": [
+    "dism++",
+    "dismgui",
+    "ntlite",
+    "msmg",
+    "toolkit.cmd",
+    "winreducer",
+    "win toolkit",
+    "rt7lite",
+    "nlite"
+  ],
+  "pc_check_tools": [
+    "detect-",
+    "ocean-",
+    "echo-",
+    "echo.ac",
+    "nexora",
+    "paladin-",
+    "avenge-",
+    "redlotus",
+    "journaltrace",
+    "mftexplorer",
+    "usbdeview",
+    "winprefetchview",
+    "lastactivityview",
+    "bamparser",
+    "pcaclient",
+    "shellbagsview",
+    "everything-",
+    "systeminformer",
+    "processhacker",
+    "bstrings",
+    "prefetchparser",
+    "usbdetector"
+  ],
+  "trusted_vendors": [
+    "Microsoft Corporation",
+    "NVIDIA Corporation",
+    "Advanced Micro Devices",
+    "Intel Corporation",
+    "Google LLC",
+    "Discord Inc",
+    "Valve",
+    "Electronic Arts",
+    "Epic Games",
+    "Rockstar Games",
+    "Take-Two",
+    "Riot Games",
+    "Logitech",
+    "Razer",
+    "Lespeed",
+    "WiseCleaner",
+    "Wise Memory Optimizer",
+    "Wise Care",
+    "Bitsum",
+    "Process Lasso",
+    "MSI Afterburner",
+    "Micro-Star",
+    "Spotify",
+    "Bytedance",
+    "CapCut",
+    "OBS Project",
+    "Mozilla",
+    "Opera",
+    "Brave Software",
+    "Cfx.re",
+    "Overwolf",
+    "Medal",
+    "Corsair",
+    "SteelSeries",
+    "Realtek",
+    "Oracle"
+  ]
+}

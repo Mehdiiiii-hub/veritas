@@ -1,0 +1,56 @@
+name: Release
+
+# Publie une version :  git tag v2.0.0  &&  git push origin v2.0.0
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Build Veritas.exe
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart('v')
+          $panel = "${{ vars.VERITAS_PANEL_URL }}"
+          if (-not $panel) { $panel = "http://127.0.0.1:8000" }
+          dotnet publish scanner/Veritas.Scanner.csproj -c Release -o out "-p:PanelUrl=$panel" "-p:Version=$version"
+          $hash = (Get-FileHash out/Veritas.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          Set-Content -Path out/Veritas.exe.sha256 -Value "$hash  Veritas.exe" -Encoding ascii -NoNewline
+          "VERSION=$version" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+          "HASH=$hash" | Out-File -Append -Encoding utf8 $env:GITHUB_ENV
+
+      - name: Publish the GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            out/Veritas.exe
+            out/Veritas.exe.sha256
+          generate_release_notes: true
+
+      - name: Update the Scoop manifest
+        shell: pwsh
+        run: |
+          git checkout main
+          $manifest = Get-Content bucket/veritas.json -Raw | ConvertFrom-Json
+          $manifest.version = $env:VERSION
+          $manifest.architecture.'64bit'.url = "https://github.com/${{ github.repository }}/releases/download/v$($env:VERSION)/Veritas.exe"
+          $manifest.architecture.'64bit'.hash = $env:HASH
+          $manifest | ConvertTo-Json -Depth 10 | Set-Content bucket/veritas.json -Encoding utf8
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/veritas.json
+          git commit -m "scoop: veritas $env:VERSION"
+          git push origin main

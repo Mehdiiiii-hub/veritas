@@ -6,7 +6,7 @@
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <AssemblyName>Veritas</AssemblyName>
     <RootNamespace>Veritas.Scanner</RootNamespace>
-    <Version>2.9.0</Version>
+    <Version>3.7.0</Version>
     <Product>Veritas</Product>
     <Description>Anti-cheat PC check</Description>
     <Nullable>enable</Nullable>

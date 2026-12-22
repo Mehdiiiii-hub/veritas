@@ -33,12 +33,18 @@ finally {
     Remove-Item -Force -ErrorAction SilentlyContinue $tmp, "$tmp.sha256"
 }
 
-$userPath = [Environment]::GetEnvironmentVariable('Path', 'User')
-if (-not $userPath) { $userPath = '' }
-if (($userPath -split ';') -notcontains $dir) {
-    [Environment]::SetEnvironmentVariable('Path', (($userPath.TrimEnd(';') + ";$dir").TrimStart(';')), 'User')
+# Lecture et écriture directes du registre : [Environment] développerait les %VARIABLES% et passerait le PATH en REG_SZ.
+$key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Environment', $true)
+$userPath = [string]$key.GetValue('Path', '', 'DoNotExpandEnvironmentNames')
+$entries = $userPath -split ';' | ForEach-Object { [Environment]::ExpandEnvironmentVariables($_) }
+if ($entries -notcontains $dir) {
+    $kind = if ($userPath) { $key.GetValueKind('Path') } else { 'ExpandString' }
+    $key.SetValue('Path', "$($userPath.TrimEnd(';'));$dir".TrimStart(';'), $kind)
+    # Supprimer une variable absente ne change rien, mais prévient Windows que l'environnement a changé.
+    [Environment]::SetEnvironmentVariable('VERITAS_REFRESH', $null, 'User')
     $env:Path += ";$dir"
 }
+$key.Close()
 
 Write-Host "  Veritas installé : $exe" -ForegroundColor Green
 Write-Host ''

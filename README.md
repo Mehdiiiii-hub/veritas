@@ -48,6 +48,9 @@ veritas update             télécharge les dernières règles de détection
 veritas version
 ```
 
+`veritas check` a besoin de l'adresse de ton panel : passe `--panel https://ton-panel`, ou publie l'exe avec la variable
+de dépôt `VERITAS_PANEL_URL` (lue à la compilation, pas au lancement). Sans l'un des deux, il vise `http://127.0.0.1:8000`.
+
 ---
 
 ## Check d'un joueur en une ligne
@@ -281,6 +284,8 @@ python panel/tests/ui_e2e.py sample.exe screenshots/     # parcours complet dans
   (pilotes, mode test, Secure Boot coupé, identifiants matériels, clés USB) : c'est la limite de ce qu'un outil en mode utilisateur peut prouver.
 - Les mots-clés sont cherchés comme mots entiers (« Eulen_loader » oui, « vermeulen » non), mais les mots génériques (« injector », « bypass »…) restent des alertes moyennes à vérifier.
 - La base de signatures intégrée est vide au départ ; elle se remplit avec les cheats que tu analyses.
+- Le panel ne vérifie pas que le rapport vient bien de Veritas : un joueur avec un PIN valide peut envoyer un rapport
+  fabriqué. La vérification de signature côté panel est prévue.
 
 ## Cadre légal
 

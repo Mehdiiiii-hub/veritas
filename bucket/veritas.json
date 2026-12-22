@@ -1,23 +1,30 @@
 {
-    "version": "2.0.0",
-    "description": "Veritas : anti-cheat PC check (scan local et check staff avec PIN)",
-    "homepage": "https://github.com/Mehdiiiii-hub/veritas",
-    "license": "MIT",
-    "notes": "Lance `veritas scan` pour analyser ce PC. Veritas demande les droits administrateur au démarrage.",
-    "architecture": {
-        "64bit": {
-            "url": "https://github.com/Mehdiiiii-hub/veritas/releases/download/v2.0.0/Veritas.exe",
-            "hash": "mis-a-jour-automatiquement-par-le-workflow-release"
-        }
-    },
-    "bin": [["Veritas.exe", "veritas"]],
-    "checkver": "github",
-    "autoupdate": {
-        "architecture": {
-            "64bit": {
-                "url": "https://github.com/Mehdiiiii-hub/veritas/releases/download/v$version/Veritas.exe",
-                "hash": { "url": "$url.sha256" }
-            }
-        }
+  "version": "3.7.0",
+  "description": "Veritas : anti-cheat PC check (scan local et check staff avec PIN)",
+  "homepage": "https://github.com/Mehdiiiii-hub/veritas",
+  "license": "MIT",
+  "notes": "Lance `veritas scan` pour analyser ce PC. Veritas demande les droits administrateur au démarrage.",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Mehdiiiii-hub/veritas/releases/download/v3.7.0/Veritas.exe",
+      "hash": "e3bdd0a52ce5aa99c995bb26897d32eea8ff2495980e01865632f8aff7f696f7"
     }
+  },
+  "bin": [
+    [
+      "Veritas.exe",
+      "veritas"
+    ]
+  ],
+  "checkver": "github",
+  "autoupdate": {
+    "architecture": {
+      "64bit": {
+        "url": "https://github.com/Mehdiiiii-hub/veritas/releases/download/v$version/Veritas.exe",
+        "hash": {
+          "url": "$url.sha256"
+        }
+      }
+    }
+  }
 }
